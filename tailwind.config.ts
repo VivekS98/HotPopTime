@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: [
@@ -72,7 +73,17 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  future: {
+    // Only apply hover: styles on devices that actually support hover,
+    // so touch screens never get "stuck" hover states.
+    hoverOnlyWhenSupported: true,
+  },
+  plugins: [
+    plugin(({ addVariant }) => {
+      addVariant("no-hover", "@media (hover: none)");
+      addVariant("short", "@media (max-height: 520px)");
+    }),
+  ],
 };
 
 export default config;

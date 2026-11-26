@@ -88,7 +88,10 @@ export default function Layout({ children }: Props) {
             : "py-4 bg-gradient-to-b from-bg-primary/90 via-bg-primary/45 to-transparent"
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center gap-4">
+        <div
+          className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center gap-2 sm:gap-4"
+          style={{ paddingTop: "env(safe-area-inset-top)" }}
+        >
           {/* Logo matching favicon.jpg */}
           <Link
             href="/"
@@ -210,16 +213,16 @@ export default function Layout({ children }: Props) {
       </header>
 
       {/* Main Content */}
-      <main className={`flex-1 ${!isHeroOverlap ? "pt-[76px]" : ""}`}>
+      <main className={`flex-1 ${!isHeroOverlap ? "pt-[calc(76px+env(safe-area-inset-top))]" : ""}`}>
         {children}
       </main>
 
       {/* Rich Footer */}
       <footer className="relative mt-20 overflow-hidden border-t border-accent-blue/15 bg-bg-secondary/60">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/5">
+        <div className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 pt-12 pb-[calc(3rem+env(safe-area-inset-bottom))]">
+          <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10 pb-10 border-b border-white/5">
             {/* Brand column */}
-            <div className="md:col-span-5 space-y-4">
+            <div className="col-span-2 md:col-span-5 space-y-4">
               <Link href="/" className="inline-block group">
                 <BrandLogo size="md" />
               </Link>
@@ -252,7 +255,7 @@ export default function Layout({ children }: Props) {
             </div>
 
             {/* Tools */}
-            <div className="md:col-span-3 space-y-3">
+            <div className="col-span-2 md:col-span-3 space-y-3">
               <h3 className="text-sm font-outfit font-bold text-white">Explore More</h3>
               <ul className="space-y-2 text-sm text-white/50">
                 <li><Link href="/discover?type=movie" className="hover:text-gold transition-colors">Advanced Discover Filters</Link></li>

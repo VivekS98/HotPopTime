@@ -81,8 +81,8 @@ export default function LightboxModal({
         </>
       )}
 
-      <div className="relative z-10 w-full max-w-5xl max-h-[85vh] flex flex-col items-center gap-3">
-        <div className="relative w-full h-[72vh] rounded-2xl overflow-hidden border border-white/10 bg-black/60">
+      <div className="relative z-10 w-full max-w-5xl max-h-[85dvh] flex flex-col items-center gap-3">
+        <div className="relative w-full h-[72dvh] rounded-2xl overflow-hidden border border-white/10 bg-black/60">
           <Image
             src={images[activeIndex]}
             alt={`${altPrefix} ${activeIndex + 1}`}

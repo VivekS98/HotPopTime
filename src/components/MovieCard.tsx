@@ -164,13 +164,13 @@ export default function MovieCard({
         )}
 
         {/* Quick Watchlist & Favorite actions */}
-        <div className="absolute top-2 right-2 z-30 flex flex-col gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200">
+        <div className="absolute top-2 right-2 z-30 flex flex-col gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 no-hover:opacity-100 transition-opacity duration-200">
           <button
             type="button"
             onClick={(e) => handleQuickAction(e, "watchlist")}
             aria-label={inWatchlist ? "Remove from watchlist" : "Add to watchlist"}
             title={inWatchlist ? "In Watchlist" : "Add to Watchlist"}
-            className={`w-7 h-7 rounded-full flex items-center justify-center backdrop-blur-md border transition-all ${
+            className={`w-7 h-7 no-hover:w-9 no-hover:h-9 rounded-full flex items-center justify-center backdrop-blur-md border transition-all ${
               inWatchlist
                 ? "bg-accent-blue border-accent-bright text-white shadow-blue-sm"
                 : "bg-bg-primary/75 border-white/15 text-white/85 hover:bg-accent-blue hover:border-accent-bright"
@@ -190,7 +190,7 @@ export default function MovieCard({
             onClick={(e) => handleQuickAction(e, "favorites")}
             aria-label={inFavorites ? "Remove from favorites" : "Add to favorites"}
             title={inFavorites ? "Favorited" : "Favorite"}
-            className={`w-7 h-7 rounded-full flex items-center justify-center backdrop-blur-md border transition-all ${
+            className={`w-7 h-7 no-hover:w-9 no-hover:h-9 rounded-full flex items-center justify-center backdrop-blur-md border transition-all ${
               inFavorites
                 ? "bg-gold border-gold-light text-bg-primary shadow-gold-sm"
                 : "bg-bg-primary/75 border-white/15 text-white/85 hover:bg-gold hover:text-bg-primary hover:border-gold-light"

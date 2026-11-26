@@ -329,11 +329,11 @@ export default function InfoPage() {
       {/* ══════════════════════════════════════
           HERO DETAILS GRID
       ══════════════════════════════════════ */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 -mt-56 sm:-mt-64 relative z-10">
-        <div className="flex flex-col md:flex-row gap-8 lg:gap-12 items-start">
+      <div className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 -mt-56 sm:-mt-64 relative z-10">
+        <div className="flex flex-col md:flex-row gap-8 lg:gap-12 items-stretch md:items-start">
           {/* Left column: Poster + Rating + Library actions */}
-          <div className="w-[210px] sm:w-[250px] lg:w-[270px] flex-shrink-0 mx-auto md:mx-0">
-            <div className="relative aspect-[2/3] w-full rounded-3xl overflow-hidden poster-glow bg-bg-card">
+          <div className="w-full md:w-[250px] lg:w-[270px] flex-shrink-0">
+            <div className="relative aspect-[2/3] w-[170px] min-[400px]:w-[200px] sm:w-[230px] md:w-full mx-auto rounded-3xl overflow-hidden poster-glow bg-bg-card">
               {posterUrl ? (
                 <Image
                   src={posterUrl}
@@ -354,7 +354,7 @@ export default function InfoPage() {
 
             {/* Score summary */}
             {rating > 0 && (
-              <div className="mt-4 p-3.5 rounded-2xl glass flex items-center justify-between">
+              <div className="mt-4 p-3.5 rounded-2xl glass flex items-center justify-between max-w-sm mx-auto md:max-w-none">
                 <div className="flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center">
                     <svg className="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 24 24">
@@ -387,7 +387,7 @@ export default function InfoPage() {
             )}
 
             {/* Action buttons */}
-            <div className="mt-3 grid grid-cols-1 gap-2">
+            <div className="mt-3 grid grid-cols-1 gap-2 max-w-sm mx-auto md:max-w-none">
               <button
                 id="details-watchlist-btn"
                 type="button"
@@ -515,7 +515,7 @@ export default function InfoPage() {
             </div>
 
             {/* Title */}
-            <h1 className="font-outfit font-black text-3xl sm:text-5xl text-white leading-[1.08] tracking-tight mb-2">
+            <h1 className="font-outfit font-black text-[1.75rem] min-[400px]:text-3xl sm:text-5xl text-white leading-[1.08] tracking-tight mb-2 break-words">
               {title}
             </h1>
 

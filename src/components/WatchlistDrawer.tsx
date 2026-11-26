@@ -92,7 +92,7 @@ export default function WatchlistDrawer({ isOpen, onClose }: WatchlistDrawerProp
         }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-white/5">
+        <div className="flex items-center justify-between px-5 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] border-b border-white/5">
           <div>
             <h2 className="font-outfit font-bold text-xl text-white">Your library</h2>
             <p className="text-xs text-white/45 mt-0.5">
@@ -170,7 +170,7 @@ export default function WatchlistDrawer({ isOpen, onClose }: WatchlistDrawerProp
         )}
 
         {/* List */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-2.5">
           {filteredItems.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-8 text-white/45">
               <div className="w-14 h-14 rounded-2xl bg-accent-blue/10 border border-accent-blue/20 flex items-center justify-center mb-4">

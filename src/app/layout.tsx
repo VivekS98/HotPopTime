@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Outfit } from "next/font/google";
 import Layout from "@/components/Layout";
 import "./globals.css";
@@ -16,6 +16,13 @@ const outfit = Outfit({
   variable: "--font-outfit",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#08091a",
+};
 
 export const metadata: Metadata = {
   title: "HotPopTime — Discover Movies, TV Shows & Cast",
@@ -43,7 +50,6 @@ export default function RootLayout({
           name="google-site-verification"
           content="7sZpLysoKU82i6xDWbR8mSoqwViic_1K42lA8Tt9fto"
         />
-        <meta name="theme-color" content="#08091a" />
       </head>
       <body>
         <Suspense fallback={<Loading />}>

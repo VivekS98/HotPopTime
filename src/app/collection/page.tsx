@@ -108,8 +108,8 @@ export default function CollectionPage() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 -mt-52 relative z-10">
-        <div className="flex flex-col md:flex-row gap-8 items-start mb-14">
+      <div className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 -mt-52 relative z-10">
+        <div className="flex flex-col md:flex-row gap-8 items-stretch md:items-start mb-14">
           {posterUrl && (
             <div className="relative w-[200px] sm:w-[230px] aspect-[2/3] rounded-3xl overflow-hidden poster-glow flex-shrink-0 mx-auto md:mx-0">
               <Image
@@ -156,7 +156,7 @@ export default function CollectionPage() {
           <div className="section-line w-32 mt-1.5" />
         </div>
 
-        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-x-5 gap-y-8">
+        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 2xl:grid-cols-7 gap-x-5 gap-y-8">
           {sortedParts.map((movie, idx) => (
             <div key={movie.id} className="relative">
               <div className="mb-2 flex items-center gap-2">

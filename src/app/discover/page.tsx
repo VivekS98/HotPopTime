@@ -33,6 +33,7 @@ export default function DiscoverPage() {
   const [totalPages, setTotalPages] = useState(0);
   const [totalResults, setTotalResults] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const updateParams = useCallback(
     (updates: Record<string, string | null>, resetPage = true) => {
@@ -123,9 +124,16 @@ export default function DiscoverPage() {
 
   const genres = GENRES[type];
   const sortOptions = SORT_OPTIONS[type];
+  const activeFilterCount =
+    selectedGenres.length +
+    (minRating > 0 ? 1 : 0) +
+    (yearFrom ? 1 : 0) +
+    (language !== "all" ? 1 : 0) +
+    (sortBy !== "popularity.desc" ? 1 : 0) +
+    (keyword || company || network ? 1 : 0);
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 pb-20">
+    <div className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-8 pb-20">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
@@ -188,8 +196,40 @@ export default function DiscoverPage() {
         </div>
       </div>
 
+      {/* Mobile filter toggle */}
+      <button
+        type="button"
+        onClick={() => setFiltersOpen((v) => !v)}
+        aria-expanded={filtersOpen}
+        aria-controls="discover-filters"
+        className="md:hidden w-full mb-4 flex items-center justify-between px-4 py-3 rounded-2xl bg-bg-card border border-accent-blue/25 text-sm font-semibold text-white"
+      >
+        <span className="inline-flex items-center gap-2">
+          <svg className="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+          </svg>
+          Filters &amp; sorting
+          {activeFilterCount > 0 && (
+            <span className="px-2 py-0.5 rounded-full bg-gold text-bg-primary text-[11px] font-bold tabular-nums">
+              {activeFilterCount}
+            </span>
+          )}
+        </span>
+        <svg
+          className={`w-4 h-4 text-white/60 transition-transform ${filtersOpen ? "rotate-180" : ""}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
       {/* Filter Panel */}
-      <div className="glass-card p-5 sm:p-6 mb-8 space-y-5">
+      <div
+        id="discover-filters"
+        className={`glass-card p-5 sm:p-6 mb-8 space-y-5 ${filtersOpen ? "" : "hidden md:block"}`}
+      >
         {/* Active special tag (keyword / studio / network) */}
         {(keyword || company || network) && (
           <div className="flex flex-wrap items-center gap-2 pb-3 border-b border-white/5">
@@ -330,7 +370,7 @@ export default function DiscoverPage() {
 
       {/* Results Grid */}
       {loading ? (
-        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-x-4 gap-y-6">
+        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 2xl:grid-cols-7 gap-x-4 gap-y-6">
           {Array.from({ length: 18 }).map((_, i) => (
             <div key={i}>
               <div className="skeleton aspect-[2/3] w-full rounded-2xl" />
@@ -357,7 +397,7 @@ export default function DiscoverPage() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-x-4 gap-y-7">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 2xl:grid-cols-7 gap-x-4 gap-y-7">
             {results.map((movie) => (
               <MovieCard key={movie.id} movie={movie} type={type} fluid />
             ))}

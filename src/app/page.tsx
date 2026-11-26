@@ -265,7 +265,7 @@ export default function Home() {
         />
 
         {/* Hero inner layout */}
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-28 pb-10 sm:pb-14">
+        <div className="relative z-10 w-full max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 pt-28 pb-10 sm:pb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             {/* Left content */}
             <div className="lg:col-span-8">
@@ -310,7 +310,7 @@ export default function Home() {
                   </div>
 
                   {/* Title */}
-                  <h1 className="font-outfit font-black text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05] tracking-tight mb-4 drop-shadow-2xl">
+                  <h1 className="font-outfit font-black text-[2rem] min-[400px]:text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05] tracking-tight mb-4 drop-shadow-2xl break-words">
                     {heroTitle}
                   </h1>
 
@@ -447,7 +447,7 @@ export default function Home() {
       {/* ════════════════════════════════════════
           MODE SWITCHER + GENRE EXPLORER RIBBON
       ════════════════════════════════════════ */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-8">
+      <section className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           {/* Movies / TV Pill Switcher */}
           <div
@@ -531,7 +531,7 @@ export default function Home() {
       ════════════════════════════════════════ */}
       <div className="space-y-14 pb-10">
         <section id="section-trending">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 mb-4">
+          <div className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 mb-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 className="font-outfit font-bold text-xl sm:text-2xl text-white">
@@ -592,7 +592,7 @@ export default function Home() {
         ════════════════════════════════════════ */}
         {sections.map((section) => (
           <section key={section.key} id={`section-${section.genre}`}>
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 mb-4">
+            <div className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 mb-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <h2 className="font-outfit font-bold text-xl sm:text-2xl text-white">
@@ -627,7 +627,7 @@ export default function Home() {
         ════════════════════════════════════════ */}
         {people.length > 0 && (
           <section id="section-people">
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 mb-5">
+            <div className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 mb-5">
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <h2 className="font-outfit font-bold text-xl sm:text-2xl text-white">
@@ -659,7 +659,7 @@ export default function Home() {
         {/* ════════════════════════════════════════
             DISCOVER CALLOUT BANNER
         ════════════════════════════════════════ */}
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <section className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="glass-card p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-accent-blue/25 relative overflow-hidden">
             <div
               className="absolute -right-24 -top-24 w-72 h-72 rounded-full pointer-events-none"

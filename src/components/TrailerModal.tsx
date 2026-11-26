@@ -55,7 +55,10 @@ export default function TrailerModal({
         onClick={onClose}
       />
 
-      <div className="relative z-10 w-full max-w-5xl flex flex-col gap-3">
+      <div
+        className="relative z-10 w-full flex flex-col gap-3"
+        style={{ maxWidth: "min(64rem, calc((100dvh - 9rem) * 16 / 9))" }}
+      >
         <div className="flex items-center justify-between gap-4 px-1">
           <div className="min-w-0">
             <p className="text-sm sm:text-base font-outfit font-bold text-white truncate">

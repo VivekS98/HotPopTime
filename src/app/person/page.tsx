@@ -164,11 +164,11 @@ export default function PersonPage() {
   const ext = person.external_ids || {};
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 pb-20">
+    <div className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-8 pb-20">
       {/* ══════════════════════════════════════
           PROFILE HEADER
       ══════════════════════════════════════ */}
-      <div className="flex flex-col md:flex-row gap-8 lg:gap-12 items-start">
+      <div className="flex flex-col md:flex-row gap-8 lg:gap-12 items-stretch md:items-start">
         {/* Portrait + Personal Info */}
         <div className="w-full md:w-[270px] flex-shrink-0">
           <div className="relative aspect-[2/3] max-w-[260px] mx-auto md:max-w-none w-full rounded-3xl overflow-hidden poster-glow bg-bg-card">
@@ -466,7 +466,7 @@ export default function PersonPage() {
             No credits match the selected filters.
           </div>
         ) : viewMode === "grid" ? (
-          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-x-4 gap-y-6">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 gap-x-4 gap-y-6">
             {filmography.slice(0, 60).map((item) => (
               <MovieCard
                 key={`${item.media_type}-${item.id}`}

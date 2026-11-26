@@ -293,7 +293,7 @@ export default function Search({ isMobile = false, onNavigate }: SearchProps) {
             ))}
           </div>
 
-          <div className="p-1.5 max-h-[380px] overflow-y-auto">
+          <div className="p-1.5 max-h-[min(380px,55dvh)] overflow-y-auto overscroll-contain">
             {loading && (
               <div className="p-4 text-xs text-white/50 text-center flex items-center justify-center gap-2">
                 <div className="w-3.5 h-3.5 border-2 border-white/20 border-t-accent-blue rounded-full animate-spin" />

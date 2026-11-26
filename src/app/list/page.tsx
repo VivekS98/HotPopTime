@@ -85,7 +85,7 @@ export default function ListPage() {
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 pb-20">
+    <div className="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 py-8 pb-20">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
@@ -143,7 +143,7 @@ export default function ListPage() {
 
       {/* Content */}
       {loading ? (
-        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-x-4 gap-y-6">
+        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 2xl:grid-cols-7 gap-x-4 gap-y-6">
           {Array.from({ length: 18 }).map((_, i) => (
             <div key={i}>
               <div className="skeleton aspect-[2/3] w-full rounded-2xl" />
@@ -168,7 +168,7 @@ export default function ListPage() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-x-4 gap-y-7">
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 2xl:grid-cols-7 gap-x-4 gap-y-7">
             {list.map((item: any, idx: number) => {
               const itemIsPerson =
                 isPeoplePage || item.media_type === "person";
