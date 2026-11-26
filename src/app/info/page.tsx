@@ -11,6 +11,7 @@ import TrailerModal, { VideoItem } from "@/components/TrailerModal";
 import LightboxModal from "@/components/LightboxModal";
 import { fetchDetails, fetchTvSeason, TMDB_IMG } from "@/utils/api";
 import { WATCH_REGIONS } from "@/utils/filters";
+import { getWatchProviderUrl } from "@/utils/watchProviders";
 import { isInWatchlist, LibraryKey, toggleWatchlist } from "@/utils/watchlist";
 
 function formatMoney(amount?: number) {
@@ -708,11 +709,13 @@ export default function InfoPage() {
             (providerData.flatrate?.length ||
               providerData.rent?.length ||
               providerData.buy?.length ||
-              providerData.free?.length) ? (
+              providerData.free?.length ||
+              providerData.ads?.length) ? (
               <div className="glass-card p-5 sm:p-6 space-y-5">
                 {[
                   { key: "flatrate", label: "Stream" },
-                  { key: "free", label: "Free with Ads" },
+                  { key: "free", label: "Free" },
+                  { key: "ads", label: "Free with Ads" },
                   { key: "rent", label: "Rent" },
                   { key: "buy", label: "Buy" },
                 ].map(({ key, label }) => {
@@ -724,25 +727,50 @@ export default function InfoPage() {
                         {label}
                       </span>
                       <div className="flex flex-wrap gap-2.5">
-                        {list.map((p: any) => (
-                          <div
-                            key={p.provider_id}
-                            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-bg-elevated border border-white/10"
-                          >
-                            {p.logo_path && (
-                              <Image
-                                src={`https://image.tmdb.org/t/p/w92${p.logo_path}`}
-                                alt={p.provider_name}
-                                width={24}
-                                height={24}
-                                className="rounded-md"
-                              />
-                            )}
-                            <span className="text-xs font-semibold text-white/90">
-                              {p.provider_name}
-                            </span>
-                          </div>
-                        ))}
+                        {list.map((p: any) => {
+                          const watchUrl = getWatchProviderUrl(
+                            p.provider_name,
+                            title,
+                            providerData.link
+                          );
+                          return (
+                            <a
+                              key={p.provider_id}
+                              href={watchUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={`Open ${title} on ${p.provider_name}`}
+                              className="group flex items-center gap-2 px-3 py-1.5 rounded-xl bg-bg-elevated border border-white/10 hover:border-gold/55 hover:bg-accent-blue/15 hover:-translate-y-0.5 transition-all"
+                            >
+                              {p.logo_path && (
+                                <Image
+                                  src={`https://image.tmdb.org/t/p/w92${p.logo_path}`}
+                                  alt={p.provider_name}
+                                  width={24}
+                                  height={24}
+                                  className="rounded-md"
+                                />
+                              )}
+                              <span className="text-xs font-semibold text-white/90 group-hover:text-gold transition-colors">
+                                {p.provider_name}
+                              </span>
+                              <svg
+                                className="w-3 h-3 text-white/35 group-hover:text-gold transition-colors"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                                />
+                              </svg>
+                            </a>
+                          );
+                        })}
                       </div>
                     </div>
                   );
