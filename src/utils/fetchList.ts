@@ -1,27 +1,49 @@
 import {
   fetchList,
   fetchListByCompany,
+  fetchListByNetwork,
+  fetchPopularPeople,
+  fetchRecommendations,
   fetchSimilarList,
+  fetchTrending,
+  searchMulti,
   searchQuery,
 } from "./api";
 
 async function determineFetch(route: string[], page: number, query: string) {
-  try {
-    switch (route[1]) {
-      case "similar":
-        return await fetchSimilarList(route[0], route[2], page);
+  const [rawType, category, id] = route;
+  const mediaType: "movie" | "tv" = rawType === "tv" ? "tv" : "movie";
 
-      case "production":
-        return await fetchListByCompany(route[0], route[2], page);
+  switch (category) {
+    case "similar":
+      return await fetchSimilarList(mediaType, id, page);
 
-      case "search":
-        return await searchQuery(route[0], query, page);
+    case "recommendations":
+      return await fetchRecommendations(mediaType, id, page);
 
-      default:
-        return await fetchList(route[0], route[1], page);
-    }
-  } catch (err: any) {
-    return new Error(err);
+    case "production":
+      return await fetchListByCompany(mediaType, id, page);
+
+    case "network":
+      return await fetchListByNetwork(id, page);
+
+    case "trending":
+      return await fetchTrending(mediaType, id === "week" ? "week" : "day", page);
+
+    case "people":
+      return await fetchPopularPeople(page);
+
+    case "search":
+      if (rawType === "multi" || rawType === "all") {
+        return await searchMulti(query, page);
+      }
+      if (rawType === "person") {
+        return await searchQuery("person", query, page);
+      }
+      return await searchQuery(mediaType, query, page);
+
+    default:
+      return await fetchList(mediaType, category || "popular", page);
   }
 }
 
@@ -30,16 +52,16 @@ export async function getFetchList(route: {
   page: number;
   query: string;
 }) {
-  const data = await determineFetch(route.items, route.page, route.query);
-
-  let list = [];
-  let page = null;
-  let total = null;
-  if (data) {
-    list = data.results;
-    page = data.page;
-    total = data.total_pages;
+  try {
+    const data = await determineFetch(route.items, route.page, route.query);
+    return {
+      list: data?.results ?? [],
+      page: data?.page ?? route.page,
+      total: Math.min(data?.total_pages ?? 0, 500),
+      totalResults: data?.total_results ?? 0,
+    };
+  } catch (err) {
+    console.error("getFetchList error:", err);
+    return { list: [], page: route.page, total: 0, totalResults: 0 };
   }
-
-  return { list, page, total };
 }

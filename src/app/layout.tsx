@@ -18,13 +18,14 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "HotPopTime — Discover Movies & TV Shows",
+  title: "HotPopTime — Discover Movies, TV Shows & Cast",
   description:
-    "Your premium destination to explore the hottest movies and TV shows. Discover popular, top-rated, now playing, and upcoming titles.",
-  keywords: "movies, tv shows, cinema, streaming, popular movies, top rated",
+    "Explore trending movies, TV shows, cast filmographies, streaming availability, trailers, and curated collections on HotPopTime.",
+  keywords: "movies, tv shows, actors, cast, streaming, trailers, cinema, hotpoptime",
   openGraph: {
-    title: "HotPopTime — Discover Movies & TV Shows",
-    description: "Your premium destination to explore movies and TV shows.",
+    title: "HotPopTime — Discover Movies, TV Shows & Cast",
+    description:
+      "Explore trending movies, TV shows, cast filmographies, streaming availability, trailers, and curated collections.",
     type: "website",
   },
 };
@@ -35,14 +36,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${inter.variable} ${outfit.variable} dark`}>
       <head>
         <link rel="icon" href="/favicon.jpg" sizes="any" />
         <meta
           name="google-site-verification"
           content="7sZpLysoKU82i6xDWbR8mSoqwViic_1K42lA8Tt9fto"
         />
-        <meta name="theme-color" content="#0a0a0f" />
+        <meta name="theme-color" content="#08091a" />
       </head>
       <body>
         <Suspense fallback={<Loading />}>

@@ -1,110 +1,202 @@
 "use client";
 
-import Loading from "@/components/Loading";
+import Link from "next/link";
 import MovieCard from "@/components/MovieCard";
+import PersonCard from "@/components/PersonCard";
 import Pagination from "@/components/Pagination";
 import { getFetchList } from "@/utils/fetchList";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const GENRE_LABELS: Record<string, string> = {
+const CATEGORY_LABELS: Record<string, string> = {
   now_playing: "Now Playing",
   popular: "Popular",
   top_rated: "Top Rated",
-  upcoming: "Upcoming",
+  upcoming: "Coming Soon",
+  airing_today: "Airing Today",
+  on_the_air: "On The Air",
+  trending: "Trending",
   similar: "Similar Titles",
-  production: "From This Studio",
+  recommendations: "Recommended Titles",
+  production: "Studio Catalog",
+  network: "Network Originals",
+  people: "Popular Cast & Creators",
   search: "Search Results",
 };
 
-export default function Items() {
+export default function ListPage() {
   const [list, setList] = useState<any[]>([]);
   const [total, setTotal] = useState(0);
+  const [totalResults, setTotalResults] = useState(0);
   const [loading, setLoading] = useState(true);
+
+  const router = useRouter();
   const params = useSearchParams();
   const page = Number(params.get("page")) || 1;
   const query = params.get("query") || "";
-  const genere = params.get("genere") || "";
+  const genere = params.get("genere") || "popular";
   const id = params.get("id") || "0";
   const type = params.get("type") || "movie";
+  const customName = params.get("name") || "";
 
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
     getFetchList({ items: [type, genere, id], page, query })
       .then((data) => {
+        if (cancelled) return;
         setList(data.list ?? []);
         setTotal(data.total ?? 0);
+        setTotalResults(data.totalResults ?? 0);
       })
-      .catch((err) => console.log(err))
-      .finally(() => setLoading(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+      .catch((err) => console.error(err))
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [type, id, page, genere, query]);
 
-  const label =
-    genere === "search"
-      ? `Results for "${query}"`
-      : GENRE_LABELS[genere] ?? genere.replace(/_/g, " ");
+  const isSearch = genere === "search";
+  const isPeoplePage = genere === "people" || type === "person";
 
-  if (loading) return <Loading />;
+  const heading = isSearch
+    ? `Results for "${query}"`
+    : customName
+    ? customName
+    : CATEGORY_LABELS[genere] ?? genere.replace(/_/g, " ");
 
-  if (!loading && list.length === 0) {
-    return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 px-4">
-        <div className="w-20 h-20 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
-          <svg className="w-10 h-10 text-white/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-        <div className="text-center">
-          <h2 className="font-outfit font-bold text-xl text-white mb-2">Nothing Found</h2>
-          <p className="text-white/40 text-sm">
-            {genere === "search"
-              ? `No ${type === "tv" ? "TV shows" : "movies"} found for "${query}".`
-              : `No results for this category.`}
-          </p>
-        </div>
-      </div>
+  const subBadge = isPeoplePage
+    ? "People"
+    : type === "multi" || type === "all"
+    ? "All Media"
+    : type === "tv"
+    ? "TV Shows"
+    : "Movies";
+
+  const switchSearchScope = (nextType: string) => {
+    router.push(
+      `/list?type=${nextType}&genere=search&query=${encodeURIComponent(query)}&page=1`
     );
-  }
+  };
 
   return (
-    <div className="min-h-screen">
-      {/* Page Header */}
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
-        <div className="slide-up">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="h-px w-8 bg-gold/50" />
-            <span className="text-gold text-sm font-semibold uppercase tracking-widest">
-              {type === "tv" ? "TV Shows" : "Movies"}
-            </span>
-          </div>
-          <h1 className="font-outfit font-black text-3xl sm:text-4xl text-white capitalize tracking-tight">
-            {label}
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 pb-20">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span
+            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold mb-3"
+            style={{
+              background:
+                type === "tv"
+                  ? "rgba(59,130,246,0.16)"
+                  : "rgba(245,197,24,0.14)",
+              border:
+                type === "tv"
+                  ? "1px solid rgba(59,130,246,0.35)"
+                  : "1px solid rgba(245,197,24,0.35)",
+              color: type === "tv" ? "#93c5fd" : "#f5c518",
+            }}
+          >
+            {subBadge}
+          </span>
+          <h1 className="font-outfit font-black text-3xl sm:text-4xl text-white tracking-tight">
+            {heading}
           </h1>
-          {total > 0 && (
-            <p className="text-white/40 text-sm mt-2">
-              Page {page} of {total}
+          {!loading && totalResults > 0 && (
+            <p className="text-white/45 text-sm mt-1.5 tabular-nums">
+              {totalResults.toLocaleString()} results • Page {page} of {total}
             </p>
           )}
         </div>
+
+        {/* Search scope tabs */}
+        {isSearch && (
+          <div className="inline-flex rounded-full p-1 bg-white/5 border border-accent-blue/20 self-start">
+            {[
+              { id: "multi", label: "All" },
+              { id: "movie", label: "Movies" },
+              { id: "tv", label: "TV Shows" },
+              { id: "person", label: "People" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => switchSearchScope(tab.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                  type === tab.id || (tab.id === "multi" && type === "all")
+                    ? "bg-gold text-bg-primary"
+                    : "text-white/55 hover:text-white"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Grid */}
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 gap-x-4 gap-y-6">
-          {list.map((movie: any, idx: number) => (
-            <div
-              key={`${movie?.id ?? idx}`}
-              className="fade-in"
-              style={{ animationDelay: `${Math.min(idx * 0.04, 0.6)}s` }}
-            >
-              <MovieCard movie={movie} type={type} />
+      {/* Content */}
+      {loading ? (
+        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-x-4 gap-y-6">
+          {Array.from({ length: 18 }).map((_, i) => (
+            <div key={i}>
+              <div className="skeleton aspect-[2/3] w-full rounded-2xl" />
+              <div className="skeleton h-3.5 w-3/4 mt-2.5 rounded" />
+              <div className="skeleton h-2.5 w-1/3 mt-1.5 rounded" />
             </div>
           ))}
         </div>
-        <Pagination total={total} />
-      </div>
+      ) : list.length === 0 ? (
+        <div className="glass-card p-12 text-center max-w-lg mx-auto my-10">
+          <h2 className="font-outfit font-bold text-xl text-white mb-2">
+            Nothing found
+          </h2>
+          <p className="text-white/50 text-sm mb-6">
+            {isSearch
+              ? `No matches found for "${query}". Try another spelling or switch tabs.`
+              : "No titles available for this category right now."}
+          </p>
+          <Link href="/discover" className="btn-gold px-6 py-2.5 text-sm">
+            Explore Discover Hub
+          </Link>
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-x-4 gap-y-7">
+            {list.map((item: any, idx: number) => {
+              const itemIsPerson =
+                isPeoplePage || item.media_type === "person";
+              if (itemIsPerson) {
+                return (
+                  <PersonCard
+                    key={`person-${item.id}-${idx}`}
+                    person={item}
+                    variant="grid"
+                  />
+                );
+              }
+              const cardType =
+                item.media_type === "tv" || type === "tv" ? "tv" : "movie";
+              return (
+                <MovieCard
+                  key={`${cardType}-${item.id}-${idx}`}
+                  movie={item}
+                  type={cardType}
+                  fluid
+                  showMediaBadge={type === "multi" || type === "all"}
+                />
+              );
+            })}
+          </div>
+          <Pagination total={total} />
+        </>
+      )}
     </div>
   );
 }
